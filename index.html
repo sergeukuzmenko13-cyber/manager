@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scared Cat #17422</title>
+    <style>
+        /* Стили для красивого отображения */
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #121212; /* Тёмный фон */
+            overflow: hidden; /* Убираем полосы прокрутки */
+        }
+        
+        #cat-container {
+            width: 80vmin;  /* Адаптивный размер: 80% от меньшей стороны экрана */
+            height: 80vmin;
+            max-width: 500px;
+            max-height: 500px;
+            /* Можно добавить легкую тень для красоты */
+            filter: drop-shadow(0px 10px 20px rgba(0, 0, 0, 0.5));
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Контейнер, куда Lottie будет рендерить анимацию -->
+    <div id="cat-container"></div>
+
+    <!-- Подключаем библиотеку Lottie. 
+         Если вы скачали lottie.min.js в ту же папку, замените строку ниже на:
+         <script src="./lottie.min.js"></script> 
+    -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.12.2/lottie.min.js"></script>
+
+    <script>
+        // Ждем загрузки страницы
+        document.addEventListener("DOMContentLoaded", function() {
+            // Настраиваем анимацию
+            var animation = lottie.loadAnimation({
+                container: document.getElementById('cat-container'), // Контейнер
+                renderer: 'svg',       // Формат рендера (svg лучше всего масштабируется)
+                loop: true,            // Повторять бесконечно
+                autoplay: true,        // Запустить сразу
+                path: './cat.json'     // Имя вашего файла анимации (проверьте регистр!)
+            });
+
+            // Выводим ошибку в консоль, если файл не нашелся
+            animation.addEventListener('data_failed', function() {
+                console.error("Ошибка: Не удалось загрузить cat.json. Проверьте, что файл лежит в той же папке, что и index.html");
+            });
+        });
+    </script>
+
+</body>
+  </html>
